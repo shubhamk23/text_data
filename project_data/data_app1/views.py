@@ -105,16 +105,12 @@ def LoginPage(request):
         print("Password is ", pass1)
         user = authenticate(request, username=username, password=pass1)
         print("Authenticating:- ", user)
-        if User.objects.filter(username=username, password=pass1):
-            print("User already Exist, please try to login.")
-            return render(request, "login.html")
+        if user is not None:
+            login(request, user)
+            print("User authentication is successfully done")
+            return redirect("home")
         else:
-            if user is not None:
-                login(request, user)
-                print("User authentication is successfully done")
-                return redirect("home")
-            else:
-                return HttpResponse ("Username or Password is incorrect !!!")
+            return HttpResponse ("Username or Password is incorrect !!!")
     return render(request, "login.html", {'user_auth':user})
 
 def LogoutPage(request):
